@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
@@ -60,6 +61,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -70,15 +72,14 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.neniukov.composeenigma.R
 import com.neniukov.composeenigma.ui.components.Glyph
 import com.neniukov.composeenigma.ui.components.GlyphView
+import com.neniukov.composeenigma.ui.theme.MotionStudiesTheme
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.collectLatest
 import com.neniukov.composeenigma.ui.theme.SpliceColors as C
 
 @Composable
 internal fun PageSpliceRoute(isActive: Boolean, onBack: () -> Unit) {
-    val room = ImageBitmap.imageResource(R.drawable.splice_room)
-    val yard = ImageBitmap.imageResource(R.drawable.splice_yard)
-    val artwork = remember(room, yard) { PageSpliceArtwork(room, yard) }
+    val artwork = rememberPageSpliceArtwork()
     var joined by rememberSaveable { mutableStateOf(false) }
     var replay by remember { mutableIntStateOf(0) }
 
@@ -98,6 +99,13 @@ internal fun PageSpliceRoute(isActive: Boolean, onBack: () -> Unit) {
 }
 
 @Composable
+private fun rememberPageSpliceArtwork(): PageSpliceArtwork {
+    val room = ImageBitmap.imageResource(R.drawable.splice_room)
+    val yard = ImageBitmap.imageResource(R.drawable.splice_yard)
+    return remember(room, yard) { PageSpliceArtwork(room, yard) }
+}
+
+@Composable
 private fun PageSpliceScreen(
     artwork: PageSpliceArtwork,
     isActive: Boolean,
@@ -109,7 +117,8 @@ private fun PageSpliceScreen(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val lifecycleState by lifecycle.currentStateAsState()
     val canInteract = isActive && lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
-    val download = remember { Animatable(if (joined) 1f else 0f) }
+    val inspecting = LocalInspectionMode.current
+    val download = remember { Animatable(if (joined || inspecting) 1f else 0f) }
     val snap = remember { Animatable(if (joined) 1f else 0f) }
     val reveal = remember { Animatable(if (joined) 1f else 0f) }
     val isReady by remember { derivedStateOf { download.value == 1f } }
@@ -120,7 +129,7 @@ private fun PageSpliceScreen(
         gesture.reset()
         onJoin()
     }
-    var seconds by remember { mutableFloatStateOf(0f) }
+    var seconds by remember { mutableFloatStateOf(if (inspecting) 1f else 0f) }
     var photosInRoot by remember { mutableStateOf(Rect.Zero) }
 
     LaunchedEffect(isActive, joined, lifecycle) {
@@ -309,4 +318,26 @@ internal fun PageSpliceCover(modifier: Modifier = Modifier) {
         modifier = modifier,
         contentScale = ContentScale.Crop,
     )
+}
+
+@Preview(name = "Postcard", group = "Splice the Page", widthDp = 393, heightDp = 852, apiLevel = 36)
+@Composable
+private fun PageSplicePostcardPreview() = PageSpliceStill(joined = false)
+
+@Preview(name = "Winter scene", group = "Splice the Page", widthDp = 393, heightDp = 852, apiLevel = 36)
+@Composable
+private fun PageSpliceWinterPreview() = PageSpliceStill(joined = true)
+
+@Composable
+private fun PageSpliceStill(joined: Boolean) {
+    MotionStudiesTheme {
+        PageSpliceScreen(
+            artwork = rememberPageSpliceArtwork(),
+            isActive = false,
+            joined = joined,
+            onJoin = {},
+            onReplay = {},
+            onBack = {},
+        )
+    }
 }

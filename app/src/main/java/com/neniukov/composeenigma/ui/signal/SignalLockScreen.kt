@@ -66,6 +66,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.withScale
@@ -77,6 +78,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.neniukov.composeenigma.R
 import com.neniukov.composeenigma.ui.components.Glyph
 import com.neniukov.composeenigma.ui.components.GlyphView
+import com.neniukov.composeenigma.ui.theme.MotionStudiesTheme
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.collectLatest
 import kotlin.math.atan2
@@ -410,5 +412,23 @@ private class SignalSession(initialTuning: Float = InitialTuning) {
 
     companion object {
         val Saver = Saver<SignalSession, Float>(save = { it.tuning }, restore = { SignalSession(it) })
+    }
+}
+
+@Preview(name = "Searching", group = "Signal Lock", widthDp = 393, heightDp = 852, apiLevel = 36)
+@Composable
+private fun SignalSearchingPreview() {
+    MotionStudiesTheme {
+        val session = remember { SignalSession().apply { reduceMotion(true) } }
+        SignalLockScreen(session, enabled = true, onBack = {})
+    }
+}
+
+@Preview(name = "Locked", group = "Signal Lock", widthDp = 393, heightDp = 852, apiLevel = 36)
+@Composable
+private fun SignalLockedPreview() {
+    MotionStudiesTheme {
+        val session = remember { SignalSession(CarrierTuning).apply { reduceMotion(true) } }
+        SignalLockScreen(session, enabled = true, onBack = {})
     }
 }
