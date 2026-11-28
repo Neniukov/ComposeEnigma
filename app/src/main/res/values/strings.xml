@@ -176,4 +176,36 @@
     <string name="signal_sync">SYNC</string>
     <string name="signal_locked">SIGNAL LOCKED</string>
     <string name="signal_searching">SEARCHING FOR SYNC</string>
+
+    <string name="trim_title">Video Trim Timeline</string>
+    <string name="trim_description">Scrub real frames, adjust a selection, and preview the cut.</string>
+    <string name="trim_category">VIDEO EDITING</string>
+    <string name="trim_back">Back to catalog</string>
+    <string name="trim_clip_name">Darwin Harbour</string>
+    <string name="trim_playback_times">%1$s / %2$s</string>
+    <string name="trim_timeline">Timeline</string>
+    <string name="trim_gesture_hint">Drag to scrub · Pinch to zoom</string>
+    <string name="trim_playhead_description">Video playhead</string>
+    <string name="trim_zoom">%1$.1f×</string>
+    <string name="trim_zoom_in">Zoom in</string>
+    <string name="trim_zoom_out">Zoom out</string>
+    <string name="trim_in">In point</string>
+    <string name="trim_out">Out point</string>
+    <string name="trim_duration">Selection</string>
+    <string name="trim_play">Play selection</string>
+    <string name="trim_pause">Pause</string>
+    <string name="trim_preview_failed">Video preview unavailable</string>
+    <string name="trim_retry">Retry</string>
+    <string name="trim_open_video">Open video</string>
+    <string name="trim_sample_video">Use sample video</string>
+    <string name="trim_selected_clip">Selected video</string>
+    <string name="trim_split">Split</string>
+    <string name="trim_delete">Delete clip</string>
+    <string name="trim_undo">Undo</string>
+    <string name="trim_redo">Redo</string>
+    <string name="trim_clip_hint">Move the playhead to select a clip · Pinch to zoom</string>
+    <string name="trim_save_video">Save video</string>
+    <string name="trim_saving">Saving…</string>
+    <string name="trim_saved">Video saved</string>
+    <string name="trim_save_failed">Could not save the video</string>
 </resources>

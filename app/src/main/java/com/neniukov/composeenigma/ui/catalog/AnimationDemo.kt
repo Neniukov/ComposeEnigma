@@ -8,6 +8,11 @@ internal enum class AnimationDemo(
     @param:StringRes val description: Int,
     @param:StringRes val category: Int,
 ) {
+    VideoTrim(
+        title = R.string.trim_title,
+        description = R.string.trim_description,
+        category = R.string.trim_category,
+    ),
     SignalLock(
         title = R.string.signal_title,
         description = R.string.signal_description,

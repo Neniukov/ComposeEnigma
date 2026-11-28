@@ -34,6 +34,8 @@ import com.neniukov.composeenigma.ui.signal.SignalLockRoute
 import com.neniukov.composeenigma.ui.signal.navigation.SignalNavKey
 import com.neniukov.composeenigma.ui.splice.PageSpliceRoute
 import com.neniukov.composeenigma.ui.splice.navigation.SpliceNavKey
+import com.neniukov.composeenigma.ui.trim.VideoTrimRoute
+import com.neniukov.composeenigma.ui.trim.navigation.TrimNavKey
 import com.neniukov.composeenigma.ui.vinyl.KineticVinylRoute
 import com.neniukov.composeenigma.ui.vinyl.navigation.VinylNavKey
 import com.neniukov.composeenigma.ui.theme.JourneyColors as C
@@ -60,6 +62,11 @@ internal fun MotionApp() {
         sceneStrategies = listOf(SinglePaneSceneStrategy()),
         entryProvider = entryProvider {
             entry<CatalogNavKey.Catalog> {
+                val openTrim = dropUnlessResumed {
+                    if (backStack.lastOrNull() == CatalogNavKey.Catalog) {
+                        backStack.add(TrimNavKey.VideoTrim)
+                    }
+                }
                 val openSignal = dropUnlessResumed {
                     if (backStack.lastOrNull() == CatalogNavKey.Catalog) {
                         backStack.add(SignalNavKey.SignalLock)
@@ -109,6 +116,7 @@ internal fun MotionApp() {
                     animations = AnimationDemo.entries,
                     onOpen = { demo ->
                         when (demo) {
+                            AnimationDemo.VideoTrim -> openTrim()
                             AnimationDemo.SignalLock -> openSignal()
                             AnimationDemo.PageSplice -> openSplice()
                             AnimationDemo.SandPendulum -> openSand()
@@ -118,6 +126,16 @@ internal fun MotionApp() {
                             AnimationDemo.KineticVinyl -> openVinyl()
                             AnimationDemo.LiquidPortal -> openPortal()
                             AnimationDemo.Journey -> openJourney()
+                        }
+                    },
+                )
+            }
+            entry<TrimNavKey.VideoTrim> {
+                VideoTrimRoute(
+                    isActive = backStack.lastOrNull() == TrimNavKey.VideoTrim,
+                    onBack = dropUnlessResumed {
+                        if (backStack.lastOrNull() == TrimNavKey.VideoTrim) {
+                            backStack.removeAt(backStack.lastIndex)
                         }
                     },
                 )

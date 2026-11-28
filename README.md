@@ -1,5 +1,6 @@
 A creative playground for exploring animations, motion, and visual effects in Jetpack Compose.
 
+- **Video Trim Timeline** — open a video from your device, split and remove clips on its filmstrip, undo edits, and save the selected range. Demo footage adapted from [Aerial view of sea and boats](https://commons.wikimedia.org/wiki/File:Aerial_view_of_sea_and_boats.webm) by Wayne McKelvie, CC0 1.0.
 - **Signal Lock** — turn a CRT receiver dial to steady the rolling picture and reveal a monitor recursively displaying itself.
 - **Splice the Page** — drag a strip of a slowly loading photo into a dark window to bring a 2006 New Year’s postcard to life. The two photos are AI-generated.
 - **Sand Pendulum** — a brass stylus carves looping patterns in dark sand. Pull it back, release it, or rake the tray for a fresh start.

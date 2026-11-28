@@ -51,6 +51,7 @@ import com.neniukov.composeenigma.ui.sand.SandPendulumCover
 import com.neniukov.composeenigma.ui.signal.SignalLockCover
 import com.neniukov.composeenigma.ui.splice.PageSpliceCover
 import com.neniukov.composeenigma.ui.theme.MotionStudiesTheme
+import com.neniukov.composeenigma.ui.trim.VideoTrimCover
 import com.neniukov.composeenigma.ui.vinyl.KineticVinylCover
 import com.neniukov.composeenigma.ui.theme.JourneyColors as C
 
@@ -166,6 +167,7 @@ private fun AnimationCard(demo: AnimationDemo, onOpen: () -> Unit) {
     ) {
         Box(Modifier.size(84.dp).clip(RoundedCornerShape(13.dp)).background(C.Sage)) {
             when (demo) {
+                AnimationDemo.VideoTrim -> VideoTrimCover(Modifier.fillMaxSize())
                 AnimationDemo.SignalLock -> SignalLockCover(Modifier.fillMaxSize())
                 AnimationDemo.PageSplice -> PageSpliceCover(Modifier.fillMaxSize())
                 AnimationDemo.SandPendulum -> SandPendulumCover(Modifier.fillMaxSize())
