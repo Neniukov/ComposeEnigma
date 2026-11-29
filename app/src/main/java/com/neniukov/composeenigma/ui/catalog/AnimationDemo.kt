@@ -8,6 +8,21 @@ internal enum class AnimationDemo(
     @param:StringRes val description: Int,
     @param:StringRes val category: Int,
 ) {
+    RoomScan(
+        title = R.string.room_scan_title,
+        description = R.string.room_scan_description,
+        category = R.string.room_scan_category,
+    ),
+    ApartmentTour(
+        title = R.string.apartment_title,
+        description = R.string.apartment_description,
+        category = R.string.apartment_category,
+    ),
+    FloorplanStudio(
+        title = R.string.floorplan_title,
+        description = R.string.floorplan_description,
+        category = R.string.floorplan_category,
+    ),
     VideoTrim(
         title = R.string.trim_title,
         description = R.string.trim_description,

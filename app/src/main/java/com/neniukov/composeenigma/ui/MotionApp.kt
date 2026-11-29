@@ -15,6 +15,8 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.SinglePaneSceneStrategy
 import androidx.navigation3.ui.NavDisplay
+import com.neniukov.composeenigma.ui.apartment.ApartmentTourRoute
+import com.neniukov.composeenigma.ui.apartment.navigation.ApartmentNavKey
 import com.neniukov.composeenigma.ui.catalog.AnimationCatalogScreen
 import com.neniukov.composeenigma.ui.catalog.AnimationDemo
 import com.neniukov.composeenigma.ui.catalog.navigation.CatalogNavKey
@@ -22,12 +24,16 @@ import com.neniukov.composeenigma.ui.cosmos.CosmosRoute
 import com.neniukov.composeenigma.ui.cosmos.navigation.CosmosNavKey
 import com.neniukov.composeenigma.ui.droid.DroidRoute
 import com.neniukov.composeenigma.ui.droid.navigation.DroidNavKey
+import com.neniukov.composeenigma.ui.floorplan.FloorplanRoute
+import com.neniukov.composeenigma.ui.floorplan.navigation.FloorplanNavKey
 import com.neniukov.composeenigma.ui.journey.JourneyRoute
 import com.neniukov.composeenigma.ui.journey.navigation.JourneyNavKey
 import com.neniukov.composeenigma.ui.paper.PaperRoute
 import com.neniukov.composeenigma.ui.paper.navigation.PaperNavKey
 import com.neniukov.composeenigma.ui.portal.LiquidPortalRoute
 import com.neniukov.composeenigma.ui.portal.navigation.PortalNavKey
+import com.neniukov.composeenigma.ui.roomscan.RoomScanRoute
+import com.neniukov.composeenigma.ui.roomscan.navigation.RoomScanNavKey
 import com.neniukov.composeenigma.ui.sand.SandPendulumRoute
 import com.neniukov.composeenigma.ui.sand.navigation.SandNavKey
 import com.neniukov.composeenigma.ui.signal.SignalLockRoute
@@ -62,6 +68,21 @@ internal fun MotionApp() {
         sceneStrategies = listOf(SinglePaneSceneStrategy()),
         entryProvider = entryProvider {
             entry<CatalogNavKey.Catalog> {
+                val openRoomScan = dropUnlessResumed {
+                    if (backStack.lastOrNull() == CatalogNavKey.Catalog) {
+                        backStack.add(RoomScanNavKey.Walkthrough)
+                    }
+                }
+                val openApartment = dropUnlessResumed {
+                    if (backStack.lastOrNull() == CatalogNavKey.Catalog) {
+                        backStack.add(ApartmentNavKey.Tour)
+                    }
+                }
+                val openFloorplan = dropUnlessResumed {
+                    if (backStack.lastOrNull() == CatalogNavKey.Catalog) {
+                        backStack.add(FloorplanNavKey.Studio)
+                    }
+                }
                 val openTrim = dropUnlessResumed {
                     if (backStack.lastOrNull() == CatalogNavKey.Catalog) {
                         backStack.add(TrimNavKey.VideoTrim)
@@ -116,6 +137,9 @@ internal fun MotionApp() {
                     animations = AnimationDemo.entries,
                     onOpen = { demo ->
                         when (demo) {
+                            AnimationDemo.RoomScan -> openRoomScan()
+                            AnimationDemo.ApartmentTour -> openApartment()
+                            AnimationDemo.FloorplanStudio -> openFloorplan()
                             AnimationDemo.VideoTrim -> openTrim()
                             AnimationDemo.SignalLock -> openSignal()
                             AnimationDemo.PageSplice -> openSplice()
@@ -126,6 +150,35 @@ internal fun MotionApp() {
                             AnimationDemo.KineticVinyl -> openVinyl()
                             AnimationDemo.LiquidPortal -> openPortal()
                             AnimationDemo.Journey -> openJourney()
+                        }
+                    },
+                )
+            }
+            entry<RoomScanNavKey.Walkthrough> {
+                RoomScanRoute(
+                    isActive = backStack.lastOrNull() == RoomScanNavKey.Walkthrough,
+                    onBack = dropUnlessResumed {
+                        if (backStack.lastOrNull() == RoomScanNavKey.Walkthrough) {
+                            backStack.removeAt(backStack.lastIndex)
+                        }
+                    },
+                )
+            }
+            entry<ApartmentNavKey.Tour> {
+                ApartmentTourRoute(
+                    isActive = backStack.lastOrNull() == ApartmentNavKey.Tour,
+                    onBack = dropUnlessResumed {
+                        if (backStack.lastOrNull() == ApartmentNavKey.Tour) {
+                            backStack.removeAt(backStack.lastIndex)
+                        }
+                    },
+                )
+            }
+            entry<FloorplanNavKey.Studio> {
+                FloorplanRoute(
+                    onBack = dropUnlessResumed {
+                        if (backStack.lastOrNull() == FloorplanNavKey.Studio) {
+                            backStack.removeAt(backStack.lastIndex)
                         }
                     },
                 )

@@ -1,0 +1,7 @@
+Smart_room_colmap_LFS by lancarics
+Source: https://superspl.at/scene/449e773f
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The scene textures, collision data, and catalog thumbnail are used under this license.
+The distributed camera settings are the author's published viewer settings.

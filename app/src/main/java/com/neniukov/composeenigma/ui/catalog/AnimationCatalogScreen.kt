@@ -45,6 +45,7 @@ import com.neniukov.composeenigma.ui.components.Glyph
 import com.neniukov.composeenigma.ui.components.GlyphView
 import com.neniukov.composeenigma.ui.cosmos.CosmosCover
 import com.neniukov.composeenigma.ui.droid.DroidCover
+import com.neniukov.composeenigma.ui.floorplan.FloorplanCover
 import com.neniukov.composeenigma.ui.paper.PaperCover
 import com.neniukov.composeenigma.ui.portal.LiquidPortalCover
 import com.neniukov.composeenigma.ui.sand.SandPendulumCover
@@ -167,6 +168,19 @@ private fun AnimationCard(demo: AnimationDemo, onOpen: () -> Unit) {
     ) {
         Box(Modifier.size(84.dp).clip(RoundedCornerShape(13.dp)).background(C.Sage)) {
             when (demo) {
+                AnimationDemo.RoomScan -> Image(
+                    painterResource(R.drawable.room_scan_cover),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+                AnimationDemo.ApartmentTour -> Image(
+                    painterResource(R.drawable.apartment_tour_cover),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+                AnimationDemo.FloorplanStudio -> FloorplanCover(Modifier.fillMaxSize())
                 AnimationDemo.VideoTrim -> VideoTrimCover(Modifier.fillMaxSize())
                 AnimationDemo.SignalLock -> SignalLockCover(Modifier.fillMaxSize())
                 AnimationDemo.PageSplice -> PageSpliceCover(Modifier.fillMaxSize())
