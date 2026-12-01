@@ -168,6 +168,12 @@ private fun AnimationCard(demo: AnimationDemo, onOpen: () -> Unit) {
     ) {
         Box(Modifier.size(84.dp).clip(RoundedCornerShape(13.dp)).background(C.Sage)) {
             when (demo) {
+                AnimationDemo.Furniture -> Image(
+                    painterResource(R.drawable.alba_oat),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
                 AnimationDemo.RoomScan -> Image(
                     painterResource(R.drawable.room_scan_cover),
                     contentDescription = null,

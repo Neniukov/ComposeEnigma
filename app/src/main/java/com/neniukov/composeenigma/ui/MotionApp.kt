@@ -1,5 +1,7 @@
 package com.neniukov.composeenigma.ui
 
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -8,6 +10,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
@@ -15,6 +19,8 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.SinglePaneSceneStrategy
 import androidx.navigation3.ui.NavDisplay
+import com.neniukov.composeenigma.ui.alba.AlbaRoute
+import com.neniukov.composeenigma.ui.alba.navigation.AlbaNavKey
 import com.neniukov.composeenigma.ui.apartment.ApartmentTourRoute
 import com.neniukov.composeenigma.ui.apartment.navigation.ApartmentNavKey
 import com.neniukov.composeenigma.ui.catalog.AnimationCatalogScreen
@@ -26,6 +32,11 @@ import com.neniukov.composeenigma.ui.droid.DroidRoute
 import com.neniukov.composeenigma.ui.droid.navigation.DroidNavKey
 import com.neniukov.composeenigma.ui.floorplan.FloorplanRoute
 import com.neniukov.composeenigma.ui.floorplan.navigation.FloorplanNavKey
+import com.neniukov.composeenigma.ui.furniture.FurnitureCollectionScreen
+import com.neniukov.composeenigma.ui.furniture.FurnitureDetailScreen
+import com.neniukov.composeenigma.ui.furniture.FurnitureProduct
+import com.neniukov.composeenigma.ui.furniture.furniturePhotoTransition
+import com.neniukov.composeenigma.ui.furniture.navigation.FurnitureNavKey
 import com.neniukov.composeenigma.ui.journey.JourneyRoute
 import com.neniukov.composeenigma.ui.journey.navigation.JourneyNavKey
 import com.neniukov.composeenigma.ui.paper.PaperRoute
@@ -48,6 +59,13 @@ import com.neniukov.composeenigma.ui.theme.JourneyColors as C
 
 @Composable
 internal fun MotionApp() {
+    SharedTransitionLayout(Modifier.fillMaxSize()) {
+        MotionNavigation(this)
+    }
+}
+
+@Composable
+private fun MotionNavigation(sharedTransitionScope: SharedTransitionScope) {
     val backStack = rememberNavBackStack(CatalogNavKey.Catalog)
     var journeySaved by rememberSaveable { mutableStateOf(false) }
 
@@ -66,6 +84,7 @@ internal fun MotionApp() {
             rememberViewModelStoreNavEntryDecorator(),
         ),
         sceneStrategies = listOf(SinglePaneSceneStrategy()),
+        sharedTransitionScope = sharedTransitionScope,
         entryProvider = entryProvider {
             entry<CatalogNavKey.Catalog> {
                 val openRoomScan = dropUnlessResumed {
@@ -133,10 +152,16 @@ internal fun MotionApp() {
                         backStack.add(VinylNavKey.KineticVinyl)
                     }
                 }
+                val openFurniture = dropUnlessResumed {
+                    if (backStack.lastOrNull() == CatalogNavKey.Catalog) {
+                        backStack.add(FurnitureNavKey.Collection)
+                    }
+                }
                 AnimationCatalogScreen(
                     animations = AnimationDemo.entries,
                     onOpen = { demo ->
                         when (demo) {
+                            AnimationDemo.Furniture -> openFurniture()
                             AnimationDemo.RoomScan -> openRoomScan()
                             AnimationDemo.ApartmentTour -> openApartment()
                             AnimationDemo.FloorplanStudio -> openFloorplan()
@@ -150,6 +175,48 @@ internal fun MotionApp() {
                             AnimationDemo.KineticVinyl -> openVinyl()
                             AnimationDemo.LiquidPortal -> openPortal()
                             AnimationDemo.Journey -> openJourney()
+                        }
+                    },
+                )
+            }
+            entry<FurnitureNavKey.Collection> {
+                val lifecycle = LocalLifecycleOwner.current.lifecycle
+                FurnitureCollectionScreen(
+                    onOpen = { product ->
+                        if (
+                            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                            backStack.lastOrNull() == FurnitureNavKey.Collection
+                        ) {
+                            backStack.add(
+                                if (product == FurnitureProduct.Alba) AlbaNavKey else FurnitureNavKey.Product(product.id),
+                            )
+                        }
+                    },
+                    onBack = dropUnlessResumed {
+                        if (backStack.lastOrNull() == FurnitureNavKey.Collection) {
+                            backStack.removeAt(backStack.lastIndex)
+                        }
+                    },
+                    sharedTransitionScope = sharedTransitionScope,
+                )
+            }
+            entry<FurnitureNavKey.Product> { key ->
+                FurnitureDetailScreen(
+                    product = FurnitureProduct.entries.firstOrNull { it.id == key.id },
+                    onBack = dropUnlessResumed {
+                        if (backStack.lastOrNull() == key) {
+                            backStack.removeAt(backStack.lastIndex)
+                        }
+                    },
+                    sharedTransitionScope = sharedTransitionScope,
+                )
+            }
+            entry<AlbaNavKey> {
+                AlbaRoute(
+                    galleryModifier = furniturePhotoTransition(FurnitureProduct.Alba, sharedTransitionScope),
+                    onBack = dropUnlessResumed {
+                        if (backStack.lastOrNull() == AlbaNavKey) {
+                            backStack.removeAt(backStack.lastIndex)
                         }
                     },
                 )
