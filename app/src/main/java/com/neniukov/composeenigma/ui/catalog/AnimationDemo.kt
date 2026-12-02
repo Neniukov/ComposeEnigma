@@ -8,6 +8,16 @@ internal enum class AnimationDemo(
     @param:StringRes val description: Int,
     @param:StringRes val category: Int,
 ) {
+    Express(
+        title = R.string.express_title,
+        description = R.string.express_description,
+        category = R.string.express_category,
+    ),
+    Darkroom(
+        title = R.string.darkroom_title,
+        description = R.string.darkroom_description,
+        category = R.string.darkroom_category,
+    ),
     Furniture(
         title = R.string.furniture_demo_title,
         description = R.string.furniture_demo_description,

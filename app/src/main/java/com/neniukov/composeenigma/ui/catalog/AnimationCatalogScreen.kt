@@ -45,6 +45,8 @@ import com.neniukov.composeenigma.ui.components.Glyph
 import com.neniukov.composeenigma.ui.components.GlyphView
 import com.neniukov.composeenigma.ui.cosmos.CosmosCover
 import com.neniukov.composeenigma.ui.droid.DroidCover
+import com.neniukov.composeenigma.ui.darkroom.DarkroomCover
+import com.neniukov.composeenigma.ui.express.ExpressCover
 import com.neniukov.composeenigma.ui.floorplan.FloorplanCover
 import com.neniukov.composeenigma.ui.paper.PaperCover
 import com.neniukov.composeenigma.ui.portal.LiquidPortalCover
@@ -168,6 +170,8 @@ private fun AnimationCard(demo: AnimationDemo, onOpen: () -> Unit) {
     ) {
         Box(Modifier.size(84.dp).clip(RoundedCornerShape(13.dp)).background(C.Sage)) {
             when (demo) {
+                AnimationDemo.Express -> ExpressCover(Modifier.fillMaxSize())
+                AnimationDemo.Darkroom -> DarkroomCover(Modifier.fillMaxSize())
                 AnimationDemo.Furniture -> Image(
                     painterResource(R.drawable.alba_oat),
                     contentDescription = null,

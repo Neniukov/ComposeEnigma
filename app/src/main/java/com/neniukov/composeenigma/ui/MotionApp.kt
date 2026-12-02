@@ -28,6 +28,10 @@ import com.neniukov.composeenigma.ui.catalog.AnimationDemo
 import com.neniukov.composeenigma.ui.catalog.navigation.CatalogNavKey
 import com.neniukov.composeenigma.ui.cosmos.CosmosRoute
 import com.neniukov.composeenigma.ui.cosmos.navigation.CosmosNavKey
+import com.neniukov.composeenigma.ui.darkroom.DarkroomRoute
+import com.neniukov.composeenigma.ui.darkroom.navigation.DarkroomNavKey
+import com.neniukov.composeenigma.ui.express.ExpressRoute
+import com.neniukov.composeenigma.ui.express.navigation.ExpressNavKey
 import com.neniukov.composeenigma.ui.droid.DroidRoute
 import com.neniukov.composeenigma.ui.droid.navigation.DroidNavKey
 import com.neniukov.composeenigma.ui.floorplan.FloorplanRoute
@@ -87,6 +91,16 @@ private fun MotionNavigation(sharedTransitionScope: SharedTransitionScope) {
         sharedTransitionScope = sharedTransitionScope,
         entryProvider = entryProvider {
             entry<CatalogNavKey.Catalog> {
+                val openExpress = dropUnlessResumed {
+                    if (backStack.lastOrNull() == CatalogNavKey.Catalog) {
+                        backStack.add(ExpressNavKey.Express)
+                    }
+                }
+                val openDarkroom = dropUnlessResumed {
+                    if (backStack.lastOrNull() == CatalogNavKey.Catalog) {
+                        backStack.add(DarkroomNavKey.Darkroom)
+                    }
+                }
                 val openRoomScan = dropUnlessResumed {
                     if (backStack.lastOrNull() == CatalogNavKey.Catalog) {
                         backStack.add(RoomScanNavKey.Walkthrough)
@@ -161,6 +175,8 @@ private fun MotionNavigation(sharedTransitionScope: SharedTransitionScope) {
                     animations = AnimationDemo.entries,
                     onOpen = { demo ->
                         when (demo) {
+                            AnimationDemo.Express -> openExpress()
+                            AnimationDemo.Darkroom -> openDarkroom()
                             AnimationDemo.Furniture -> openFurniture()
                             AnimationDemo.RoomScan -> openRoomScan()
                             AnimationDemo.ApartmentTour -> openApartment()
@@ -175,6 +191,26 @@ private fun MotionNavigation(sharedTransitionScope: SharedTransitionScope) {
                             AnimationDemo.KineticVinyl -> openVinyl()
                             AnimationDemo.LiquidPortal -> openPortal()
                             AnimationDemo.Journey -> openJourney()
+                        }
+                    },
+                )
+            }
+            entry<ExpressNavKey.Express> {
+                ExpressRoute(
+                    isActive = backStack.lastOrNull() == ExpressNavKey.Express,
+                    onBack = dropUnlessResumed {
+                        if (backStack.lastOrNull() == ExpressNavKey.Express) {
+                            backStack.removeAt(backStack.lastIndex)
+                        }
+                    },
+                )
+            }
+            entry<DarkroomNavKey.Darkroom> {
+                DarkroomRoute(
+                    isActive = backStack.lastOrNull() == DarkroomNavKey.Darkroom,
+                    onBack = dropUnlessResumed {
+                        if (backStack.lastOrNull() == DarkroomNavKey.Darkroom) {
+                            backStack.removeAt(backStack.lastIndex)
                         }
                     },
                 )
