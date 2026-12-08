@@ -1,5 +1,7 @@
 A creative playground for exploring animations, motion, and visual effects in Jetpack Compose.
 
+- **The Next Door** — an Open to work story about finding a new team: explore three fictional companies beneath an orbital intelligence, review vacancies, and send a glowing application. Drawn entirely in Compose. [Interaction and implementation](docs/the-next-door.md).
+
 - **Night Express** — follow an illuminated window as a sleeper coach opens bay by bay, find berths together, and review a demo trip. The night landscape is AI-generated.
 - **Darkroom** — rock a tray under red light to reveal a black-and-white lighthouse photograph, then lift the wet print by its corner. The photograph is AI-generated.
 - **Video Trim Timeline** — open a video from your device, split and remove clips on its filmstrip, undo edits, and save the selected range. Demo footage adapted from [Aerial view of sea and boats](https://commons.wikimedia.org/wiki/File:Aerial_view_of_sea_and_boats.webm) by Wayne McKelvie, CC0 1.0.

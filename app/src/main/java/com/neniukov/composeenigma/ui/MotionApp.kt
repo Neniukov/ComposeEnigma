@@ -1,5 +1,8 @@
 package com.neniukov.composeenigma.ui
 
+import com.neniukov.composeenigma.ui.nextdoor.NextDoorRoute
+import com.neniukov.composeenigma.ui.nextdoor.navigation.NextDoorNavKey
+
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.background
@@ -91,6 +94,11 @@ private fun MotionNavigation(sharedTransitionScope: SharedTransitionScope) {
         sharedTransitionScope = sharedTransitionScope,
         entryProvider = entryProvider {
             entry<CatalogNavKey.Catalog> {
+                val openNextDoor = dropUnlessResumed {
+                    if (backStack.lastOrNull() == CatalogNavKey.Catalog) {
+                        backStack.add(NextDoorNavKey.Street)
+                    }
+                }
                 val openExpress = dropUnlessResumed {
                     if (backStack.lastOrNull() == CatalogNavKey.Catalog) {
                         backStack.add(ExpressNavKey.Express)
@@ -175,6 +183,7 @@ private fun MotionNavigation(sharedTransitionScope: SharedTransitionScope) {
                     animations = AnimationDemo.entries,
                     onOpen = { demo ->
                         when (demo) {
+                            AnimationDemo.NextDoor -> openNextDoor()
                             AnimationDemo.Express -> openExpress()
                             AnimationDemo.Darkroom -> openDarkroom()
                             AnimationDemo.Furniture -> openFurniture()
@@ -191,6 +200,16 @@ private fun MotionNavigation(sharedTransitionScope: SharedTransitionScope) {
                             AnimationDemo.KineticVinyl -> openVinyl()
                             AnimationDemo.LiquidPortal -> openPortal()
                             AnimationDemo.Journey -> openJourney()
+                        }
+                    },
+                )
+            }
+            entry<NextDoorNavKey.Street> {
+                NextDoorRoute(
+                    isActive = backStack.lastOrNull() == NextDoorNavKey.Street,
+                    onBack = dropUnlessResumed {
+                        if (backStack.lastOrNull() == NextDoorNavKey.Street) {
+                            backStack.removeAt(backStack.lastIndex)
                         }
                     },
                 )

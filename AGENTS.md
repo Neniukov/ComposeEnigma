@@ -15,6 +15,7 @@
 
 | Демо | Пакет | Документация |
 | --- | --- | --- |
+| The Next Door | `ui/nextdoor/` | [Заметки](docs/the-next-door.md) |
 | Night Express | `ui/express/` | |
 | Darkroom | `ui/darkroom/` | |
 | Forma Studio | `ui/furniture/`, `ui/alba/` | |

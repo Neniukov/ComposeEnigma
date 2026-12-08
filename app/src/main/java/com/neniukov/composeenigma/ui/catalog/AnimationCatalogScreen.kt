@@ -1,5 +1,7 @@
 package com.neniukov.composeenigma.ui.catalog
 
+import com.neniukov.composeenigma.ui.nextdoor.NextDoorCover
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -170,6 +172,7 @@ private fun AnimationCard(demo: AnimationDemo, onOpen: () -> Unit) {
     ) {
         Box(Modifier.size(84.dp).clip(RoundedCornerShape(13.dp)).background(C.Sage)) {
             when (demo) {
+                AnimationDemo.NextDoor -> NextDoorCover(Modifier.fillMaxSize())
                 AnimationDemo.Express -> ExpressCover(Modifier.fillMaxSize())
                 AnimationDemo.Darkroom -> DarkroomCover(Modifier.fillMaxSize())
                 AnimationDemo.Furniture -> Image(
